@@ -1,10 +1,7 @@
 <body class="s-lg-guide-body d-flex flex-column h-100">
-    <a
-        href="#s-lib-public-main"
-        class="visually-hidden-focusable btn btn-dark position-absolute start-50 translate-middle-x z-1 mt-1"
-    >
-        Skip to main content</a
-    >
+    <a href="#s-lib-public-main"
+        class="visually-hidden-focusable btn btn-dark position-absolute start-50 translate-middle-x z-1 mt-1">
+        Skip to main content</a>
     {{ADMIN_CMD_BAR}}
     <div id="ualibraries-guide-header">
         {{public_header}}
@@ -20,20 +17,16 @@
         <div class="container">
             <div class="row">
                 <div class="col-12">
-                    <h1 class="mt-0">{{guide_title}}: {{page_title}}</h1>
+                    <h1 class="mt-0">{{guide_title}}<br />
+                        <span class="h2 text-body-secondary fst-italic">{{page_title}}</span>
+                    </h1>
                     <div id="s-lg-guide-desc-container" class="mb-3">
-                        <span id="s-lg-guide-description"
-                            >{{guide_description}}</span
-                        >
+                        <span id="s-lg-guide-description">{{guide_description}}</span>
                     </div>
                 </div>
             </div>
         </div>
-        <div
-            id="s-lib-public-main"
-            class="s-lib-main container s-lib-side-borders"
-            tabindex="-1"
-        >
+        <div id="s-lib-public-main" class="s-lib-main container s-lib-side-borders" tabindex="-1">
             <div id="s-lg-index-cols" class="row">
                 <!-- BEGIN: Left sidebar - Filtering and Search Tools -->
                 <div id="col1" class="col-md-3 center">
@@ -46,11 +39,7 @@
                 <!-- BEGIN: Guide List -->
                 <div id="col2" class="col-md-9 center">
                     <div class="s-lg-tab-content">
-                        <div
-                            id="s-lg-guide-main"
-                            class="tab-pane active"
-                            tabindex="-1"
-                        >
+                        <div id="s-lg-guide-main" class="tab-pane active" tabindex="-1">
                             {{content}}
                         </div>
                     </div>
@@ -64,11 +53,11 @@
                         var querystring = pageURL.split("?")[1];
                         $("#guide-list-container").load(
                             "https://wfos6i0g39.execute-api.us-west-2.amazonaws.com/portal_filtered_results?" +
-                                querystring,
+                            querystring,
                         );
                         $("#filter-search-container").load(
                             "https://wfos6i0g39.execute-api.us-west-2.amazonaws.com/portal_filter_opts?" +
-                                querystring,
+                            querystring,
                         );
                     });
                 </script>
@@ -77,14 +66,8 @@
         </div>
     </main>
     <!-- springshare system footer -->
-    <div
-        id="s-lib-footer-public"
-        class="s-lib-footer footer container s-lib-side-borders d-block"
-    >
-        <div
-            id="s-lg-guide-header-meta"
-            class="d-flex justify-content-between align-items-center py-2 px-3"
-        >
+    <div id="s-lib-footer-public" class="s-lib-footer footer container s-lib-side-borders d-block">
+        <div id="s-lg-guide-header-meta" class="d-flex justify-content-between align-items-center py-2 px-3">
             <ul id="s-lg-guide-header-attributes" class="list-unstyled mb-0">
                 <li id="s-lg-guide-header-url" class="s-lg-h-separator">
                     {{guide_url_display}}
@@ -103,12 +86,7 @@
             <strong>title</strong>
         </span>
 
-        <button
-            type="button"
-            id="popclose"
-            class="close"
-            onclick="jQuery('.s-lib-popover').popover('hide')"
-        >
+        <button type="button" id="popclose" class="close" onclick="jQuery('.s-lib-popover').popover('hide')">
             &times;
         </button>
     </div>
@@ -123,18 +101,10 @@
 
     <!-- scroll_top.twig -->
     <div id="s-lib-scroll-top">
-        <a
-            href="javascript:void(0);"
-            onclick="jQuery('body').focus()"
-            title="Back to Top"
-            aria-label="Back to Top"
-        >
+        <a href="javascript:void(0);" onclick="jQuery('body').focus()" title="Back to Top" aria-label="Back to Top">
             <span class="fa-stack fa-lg" aria-hidden="true">
                 <i class="fa fa-square-o fa-stack-2x"></i>
-                <i
-                    class="fa fa-angle-double-up fa-stack-1x"
-                    style="position: relative; bottom: 2px"
-                ></i>
+                <i class="fa fa-angle-double-up fa-stack-1x" style="position: relative; bottom: 2px"></i>
             </span>
         </a>
     </div>

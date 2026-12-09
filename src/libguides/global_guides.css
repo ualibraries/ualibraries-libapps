@@ -285,6 +285,27 @@ div[id^="google_search_box"] {
       }
     }
   }
+
+  /* Split-button navigation items */
+  > li.dropdown {
+    &:hover,
+    &.active,
+    &:has(> .nav-link.active),
+    &:focus-within {
+      background-color: var(--bs-nav-pills-link-active-bg);
+      border-radius: var(--bs-nav-pills-border-radius);
+    }
+
+    > .s-lg-tab-top-link {
+      flex: 1;
+      min-width: 0;
+    }
+
+    > .s-lg-tab-drop {
+      position: static;
+      padding: 0 var(--bs-nav-link-padding-x, 1rem);
+    }
+  }
 }
 
 #ualibraries-guide-sidebar-boxes,
@@ -389,6 +410,44 @@ div[id^="google_search_box"] {
   ul.nav.nav-tabs li.nav-item {
     margin: 0 !important;
   }
+
+  /* Guide page navigation */
+  > .nav-tabs.split-button-nav {
+    > li.nav-item {
+      background-color: var(--bs-gray-200);
+      border: var(--bs-nav-tabs-border-width, 1px) solid transparent;
+      border-radius: var(--bs-nav-tabs-border-radius, 4px)
+        var(--bs-nav-tabs-border-radius, 4px) 0 0;
+
+      &:hover,
+      &:focus-within {
+        background-color: var(--bs-gray-300);
+      }
+
+      /* Overlap the navigation border beneath the active tab */
+      &.active,
+      &:has(> .nav-link.active) {
+        position: relative;
+        background-color: var(--bs-white);
+        border-color: var(--bs-nav-tabs-link-active-border-color,
+          #e9ecef #e9ecef #fff);
+        border-bottom-color: var(--bs-white);
+        margin-bottom: calc(
+          -1 * var(--bs-nav-tabs-border-width, 1px)
+        ) !important;
+      }
+
+      /* Keep a single border around the entire tab */
+      > :is(.nav-link, .s-lg-tab-drop) {
+        border: 0 !important;
+        margin-bottom: 0;
+      }
+    }
+
+    > li.dropdown > .s-lg-tab-drop {
+      padding: 0 0.75rem;
+    }
+  }
 }
 
 div.tab-content {
@@ -398,6 +457,119 @@ div.tab-content {
   border-right: 1px solid var(--bs-light-border-subtle);
 }
 /* END tab nav styles */
+
+/* START shared guide navigation dropdown styles */
+
+:is(
+  #ualibraries-guide-sidebar-nav,
+  #s-lg-guide-tabs > .nav-tabs.split-button-nav
+) {
+  overflow: visible;
+
+  /* Dropdown menu */
+  .s-lg-subtab-ul.dropdown-menu {
+    --bs-dropdown-bg: var(--bs-white);
+    --bs-dropdown-color: #333;
+    --bs-dropdown-link-color: var(--bs-dropdown-color);
+    --bs-dropdown-link-hover-color: #262626;
+    --bs-dropdown-link-hover-bg: #f5f5f5;
+    --bs-dropdown-link-active-color: var(--bs-white);
+    --bs-dropdown-link-active-bg: #1e5288;
+
+    padding: 5px 0;
+    margin-top: 0;
+    width: max-content;
+    min-width: 160px;
+    max-width: calc(100vw - 2rem);
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border-radius: 4px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+
+    /* Override Bootstrap/Popper inline positioning */
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+  }
+
+  /* Springshare places dropdown-item on the li, not the link */
+  .s-lg-subtab-ul > li.dropdown-item {
+    padding: 0;
+    margin-bottom: 0 !important;
+    background-color: transparent;
+  }
+
+  .s-lg-subtab-ul > li > a {
+    display: block;
+    padding: 3px 20px;
+    font-weight: 400;
+    line-height: 1.42857143;
+    color: var(--bs-dropdown-link-color);
+    text-decoration: none;
+    white-space: normal;
+
+    &:hover,
+    &:focus {
+      color: var(--bs-dropdown-link-hover-color);
+      background-color: var(--bs-dropdown-link-hover-bg);
+    }
+  }
+
+  /* Active submenu page */
+  .s-lg-subtab-ul > li.active > a,
+  .s-lg-subtab-ul > li > a.active {
+    color: var(--bs-dropdown-link-active-color);
+    background-color: var(--bs-dropdown-link-active-bg);
+  }
+
+  > li.dropdown {
+    position: relative;
+    overflow: visible;
+
+    > .s-lg-tab-drop {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: stretch;
+      flex-shrink: 0;
+      color: #001c48;
+
+      &::after {
+        margin: 0;
+        border-top-color: #001c48;
+      }
+    }
+  }
+
+  /* Open dropdown on hover for mouse/trackpad users */
+  @media (hover: hover) and (pointer: fine) {
+    > li.dropdown:hover > .s-lg-subtab-ul {
+      display: block;
+    }
+  }
+}
+
+/* Let the parent navigation item control the background */
+:is(
+  #ualibraries-guide-sidebar-nav > li.dropdown,
+  #s-lg-guide-tabs > .nav-tabs.split-button-nav > li.nav-item
+) {
+  > :is(.nav-link, .s-lg-tab-drop) {
+    &,
+    &:hover,
+    &:focus,
+    &.active,
+    &.show {
+      background-color: transparent;
+    }
+  }
+}
+
+/* END shared guide navigation dropdown styles */
 
 /* START widget styles */
 .s-lib-box .s-lg-widget {

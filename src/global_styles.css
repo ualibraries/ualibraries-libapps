@@ -108,7 +108,7 @@ div#libchat_07713bc057f66ebcdccd4dd1b4a2be3e button.libchat_online:hover,
 }
 
 @media (max-width: 575.98px) {
-  .dropdown-menu {
+  .dropdown-menu:not(.s-lg-subtab-ul) {
     position: fixed !important;
     top: 6px !important;
     border: none !important;

@@ -19,8 +19,9 @@ body {
   /* Fonts */
   --font-family-symbols: "Material Symbols Rounded";
   --font-size-symbols: 1.25rem;
-  --font-size-h2: 2rem;
-  --font-size-h4: 1.5rem;
+  --font-size-h2: calc(1.325rem + 0.9vw);
+  --font-size-h3: calc(1.3rem + 0.6vw);
+  --font-size-h4: calc(1.275rem + 0.3vw);
   --font-size-h5: 1.25rem;
 
   /*  Colors */
@@ -35,6 +36,14 @@ body {
   --bs-badge-padding-x: 0.65em;
   --bs-badge-padding-y: 0.35em;
   --bs-badge-font-weight: 700;
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --font-size-h2: 2rem;
+    --font-size-h3: 1.75rem;
+    --font-size-h4: 1.5rem;
+  }
 }
 
 /* Ensure full height for sticky footer. */

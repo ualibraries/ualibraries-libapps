@@ -58,7 +58,7 @@ html {
 }
 
 /* Hide external link icon */
-.fa-external-link {
+.fa-external-link:not(#s-lg-az-cols .fa-external-link) {
   display: none;
 }
 

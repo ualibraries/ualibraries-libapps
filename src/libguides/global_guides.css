@@ -546,10 +546,9 @@ div.tab-content {
 }
 
 /* Let the parent navigation item control the background */
-:is(
-  #ualibraries-guide-sidebar-nav > li.dropdown,
-  #s-lg-guide-tabs > .nav-tabs.split-button-nav > li.nav-item
-) {
+
+#ualibraries-guide-sidebar-nav > li.dropdown,
+#s-lg-guide-tabs > .nav-tabs.split-button-nav > li.nav-item {
   > :is(.nav-link, .s-lg-tab-drop) {
     &,
     &:hover,

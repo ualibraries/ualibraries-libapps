@@ -275,3 +275,16 @@ If no prefix matches, the middleware calls `next()` so normal Vite handling cont
 ### Why this setup is useful
 
 It lets you develop local front-end customizations against live/sandbox LibApps HTML while still using Vite's dev server and module workflow.
+
+## Template mappings
+
+Custom guide layout name (in Libguides prod) | saved html template
+--- | ---
+UAL Tab Nav | html/libguides/page_layout__tabnav.html
+UAL Side Nav - No Profile Box | html/libguides/page_layout__sidenav__without_profile.html
+UAL Side Nav - Automatic Profile Box | html/libguides/page_layout__sidenav__with_profile.html
+TeSS Dev \| Individual Profile | html/libguides/page_layout__individual_profile.html
+UAL Subject Landing Page | html/libguides/page_layout__subjects_landing.html
+Revised Subject Page | html/libguides/page_layout__individual_subject.html
+TeSS Dev \| Profile Landing | html/libguides/page_layout__profile_landing.html
+TeSS Dev \| Search Page | html/libguides/page_layout__search.html
